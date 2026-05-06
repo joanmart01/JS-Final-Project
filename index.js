@@ -1,5 +1,5 @@
 
-const requestAddress = 'http://www.omdbapi.com/?apikey=58cf06a9&';
+const requestAddress = "https://www.omdbapi.com/?apikey=58cf06a9&";
 const searchKey = "s=";
 const no_image_available = "assets/no-image-available-icon.jpg";
 let movieContainer;
@@ -18,18 +18,18 @@ let currentClass = "";
 async function searchMovies(event) {
     if(movieContainer==null) movieContainer = document.querySelector(".movies");
     movieContainer.innerHTML = loading_page;
-    switchState(loadingClass);
+    switchStateTo(loadingClass);
     const moviePromise = await fetch(requestAddress + searchKey + event.target.value);
     const movieJSON = await moviePromise.json();
     movieData = movieJSON.Search;
     if(movieData !== undefined && movieData !== null){
         sortData();
         movieContainer.innerHTML = movieData.map(movie => getMovieHtml(movie)).join("");
-        switchState(normalClass);
+        switchStateTo(normalClass);
     }
     else {        
         movieContainer.innerHTML = no_results_page;
-        switchState(noResultsClass);
+        switchStateTo(noResultsClass);
     }
 }
 
@@ -48,7 +48,7 @@ function replaceErrorImage(event){
 
 
 
-function switchState(nextClass){
+function switchStateTo(nextClass){
     if(nextClass !== currentClass) {
         if(currentClass.length>0) movieContainer.classList.remove(currentClass);
         movieContainer.classList.add(nextClass);
